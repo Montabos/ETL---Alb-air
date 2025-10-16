@@ -43,7 +43,7 @@ with st.sidebar:
     
     # Bouton de réinitialisation
     st.subheader("🔄 Simulation Control")
-    if st.button("🔁 Reset & Regenerate Flights", type="primary", use_container_width=True):
+    if st.button("🔁 Reset & Regenerate Flights", type="primary"):
         with st.spinner("Regenerating flight data..."):
             try:
                 import data_gen
@@ -324,7 +324,7 @@ else:
         tooltip=tooltip,
     )
 
-    st.pydeck_chart(deck, use_container_width=True)
+    st.pydeck_chart(deck)
     
     # Légende des couleurs sous la carte
     st.markdown("### 🎨 Flight Phase Legend")
@@ -407,7 +407,6 @@ with routes_col:
         top_routes = df_temp["route"].value_counts().head(5)
         st.dataframe(
             top_routes.reset_index().rename(columns={"index": "Route", "route": "Flights"}),
-            use_container_width=True,
             hide_index=True
         )
     else:
@@ -435,7 +434,6 @@ with flights_col:
         
         st.dataframe(
             flights_table,
-            use_container_width=True,
             hide_index=True,
             height=400
         )
@@ -451,4 +449,4 @@ with st.expander("See raw live data"):
     else:
         show = df[["flight_id", "origin", "destination", "current_phase", "eta", "delay_min", "lat", "lon"]].copy()
         show["delay_min"] = show["delay_min"].map(lambda x: None if pd.isna(x) else round(x, 1))
-        st.dataframe(show, use_container_width=True)
+        st.dataframe(show)

@@ -10,7 +10,10 @@ cp env.example .env
 # Edit .env with your Snowflake account details
 
 # 2. Launch everything with ONE command
-docker-compose up
+#(Linux/Mac)
+docker-compose up -d && docker-compose logs -f albair-app
+# Windows PowerShell
+docker-compose up -d; docker-compose logs -f albair-app
 
 # That's it! Everything starts automatically.
 
@@ -120,6 +123,20 @@ SNOWFLAKE_USER=your-username
 SNOWFLAKE_PASSWORD=your-password
 SNOWFLAKE_WAREHOUSE=COMPUTE_WH
 SNOWFLAKE_DATABASE=ALBAIR
+```
+
+## 📊 View Application Logs Only
+
+```bash
+# Launch in background and see only Alb'Air logs (recommended)
+docker-compose up -d
+docker-compose logs -f albair-app
+
+# Or in one command (Linux/Mac)
+docker-compose up -d && docker-compose logs -f albair-app
+
+# Windows PowerShell
+docker-compose up -d; docker-compose logs -f albair-app
 ```
 
 ## 🛑 Stop the Application
